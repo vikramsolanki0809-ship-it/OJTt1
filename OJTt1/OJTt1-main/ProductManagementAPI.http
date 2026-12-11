@@ -1,0 +1,66 @@
+@ProductManagementAPI_HostAddress = http://localhost:5117
+@productId = 1
+@orderId = 1
+
+### List categories (cached in memory)
+GET {{ProductManagementAPI_HostAddress}}/api/categories
+Accept: application/json
+
+### List products using a connected SqlDataReader
+GET {{ProductManagementAPI_HostAddress}}/api/products
+Accept: application/json
+
+### List products using a disconnected SqlDataAdapter and DataTable
+GET {{ProductManagementAPI_HostAddress}}/api/products/disconnected
+Accept: application/json
+
+### Get a product by ID
+GET {{ProductManagementAPI_HostAddress}}/api/products/{{productId}}
+Accept: application/json
+
+### Create a product
+POST {{ProductManagementAPI_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "productName": "Sample API Product",
+  "price": 12.50,
+  "stockQuantity": 10,
+  "categoryId": 1
+}
+
+### Update a product
+PUT {{ProductManagementAPI_HostAddress}}/api/products/{{productId}}
+Content-Type: application/json
+
+{
+  "productName": "Updated Sample API Product",
+  "price": 14.00,
+  "stockQuantity": 8,
+  "categoryId": 1
+}
+
+### Place an order (order rows and stock changes are committed together)
+POST {{ProductManagementAPI_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sample Customer",
+  "items": [
+    {
+      "productId": 1,
+      "quantity": 2
+    },
+    {
+      "productId": 2,
+      "quantity": 1
+    }
+  ]
+}
+
+### Get an order and its items
+GET {{ProductManagementAPI_HostAddress}}/api/orders/{{orderId}}
+Accept: application/json
+
+### Delete a product that is not referenced by an order
+DELETE {{ProductManagementAPI_HostAddress}}/api/products/{{productId}}
